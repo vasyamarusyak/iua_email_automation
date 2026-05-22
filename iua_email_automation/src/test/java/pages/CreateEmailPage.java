@@ -3,9 +3,7 @@ package pages;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.clickable;
-import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$x;
-import static com.codeborne.selenide.Selenide.switchTo;
 
 public class CreateEmailPage {
     private final SelenideElement receiverField = $x("//textarea[@id='to']");
@@ -26,11 +24,10 @@ public class CreateEmailPage {
         subjectField.sendKeys(subject);
         receiverField.pressTab();
 
-        bodyField.shouldBe(visible).shouldBe(clickable).click();
+        bodyField
+                .shouldBe(clickable)
+                .click();
         bodyField.sendKeys(body);
-        // Wait().until(ExpectedConditions.attributeToBe(subjectField, "value", subject));
-
-        switchTo().defaultContent();
 
         return this;
     }
